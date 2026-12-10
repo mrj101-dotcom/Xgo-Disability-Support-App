@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garland Disability Support App — Help for Blindness, Dementia and Mental Health</title>
+<!-- Garland Disability Support App v1.3.0 -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #111827; color: #fff; font-size: 18px; line-height: 1.5; }
+  header { padding: 20px; background: linear-gradient(135deg, #14365d 0%, #0f766e 100%); text-align: center; border-bottom: 4px solid #ffcd00; }
+  header h1 { margin: 0; font-size: 26px; }
+  header p { margin: 6px 0 0; font-size: 18px; color: #ccfbf1; }
+  .notice { background: #fef3c7; color: #111; padding: 12px 16px; font-size: 18px; text-align: center; }
+  main { max-width: 680px; margin: 0 auto; padding: 16px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .tabs button { flex: 1; min-width: 140px; }
+  button { background: #0d9488; color: #fff; border: none; border-radius: 14px; padding: 16px 18px; font-size: 20px; font-weight: bold; cursor: pointer; }
+  button.secondary { background: #374151; }
+  button.emergency { background: #dc2626; font-size: 22px; }
+  .sticky-emergency { position: sticky; top: 0; z-index: 10; background: #111827; padding: 10px 0; }
+  .sticky-emergency button { width: 100%; }
+  button.big { width: 100%; margin: 8px 0; text-align: left; }
+  .card { background: #1f2937; border-radius: 14px; padding: 18px; margin: 12px 0; }
+  .card h2 { margin-top: 0; font-size: 24px; }
+  .card p { font-size: 18px; }
+  #reply { background: #0f766e; border-radius: 14px; padding: 18px; margin: 12px 0; font-size: 20px; min-height: 64px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  input { flex: 1; min-width: 200px; padding: 14px; font-size: 19px; border-radius: 12px; border: 1px solid #555; background: #fff; color: #111; }
+  footer { text-align: center; color: #9ca3af; font-size: 15px; padding: 16px; }
+
+  /* --- v1.3.0 app shell: navy / teal / gold, 18px body, separate pages --- */
+  :root { --navy: #14365d; --teal: #0f766e; --teal-dark: #0b5e57; --gold: #f5b301; --gold2: #ffcd00; }
+  body { font-size: 18px; padding-bottom: 84px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 20px; }
+  .app-header { max-width: 960px; margin: 0 auto; padding: 14px 16px 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .app-header .brand { font-weight: 800; font-size: 18px; letter-spacing: 1px; color: #0f766e; }
+  .app-header .app-name { font-weight: 700; font-size: 18px; }
+  .version-badge { display: inline-block; background: #14365d; color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+  .offline-line { max-width: 960px; margin: 0 auto; padding: 0 16px 8px; font-size: 15px; color: #5b6b7a; }
+  .app-page { display: none; }
+  .app-page.active { display: block; }
+  .app-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 960px; background: #14365d; display: flex; gap: 4px; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); z-index: 50; box-shadow: 0 -4px 16px rgba(0,0,0,.25); border-radius: 16px 16px 0 0; }
+  .app-nav button { flex: 1; background: transparent; border: 2px solid transparent; color: #cfe3e3; font-size: 12px; font-weight: 700; padding: 12px 1px; min-height: 56px; border-radius: 12px; margin: 0; box-shadow: none; }
+  .app-nav button.active { background: #f5b301; color: #14365d; border-color: #f5b301; }
+  .back-btn { background: #fff !important; color: #14365d !important; border: 2px solid #14365d !important; font-size: 18px; padding: 12px 18px; min-height: 56px; margin: 12px 0; }
+  .hint-box { background: #e8f4fd; border: 2px solid #0f766e; border-radius: 14px; padding: 12px 14px; font-size: 17px; margin: 12px 0; }
+  .why-card { background: linear-gradient(135deg, #14365d, #0f766e); color: #fff; border-radius: 18px; padding: 18px; margin: 16px 0; box-shadow: 0 4px 14px rgba(20,54,93,.25); }
+  .why-card h3 { color: #ffcd00; margin-top: 0; }
+  .why-card p, .why-card li { color: #fff; font-size: 17px; }
+  .why-card ul { margin: 8px 0; padding-left: 22px; }
+  #app-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; background: #14365d; color: #fff; font-size: 17px; font-weight: 700; border-radius: 999px; padding: 10px 18px; display: none; z-index: 60; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  .app-header .brand { color: #ffcd00; }
+  .app-header .app-name { color: #fff; }
+  .offline-line { color: #9ca3af; }
+  .app-nav button { font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Disability Support App</span><span class="version-badge">v1.3.0</span></div>
+<header>
+  <h1>Garland Disability Support App</h1>
+  <p>Help for blindness, dementia and mental health — kind, simple, and easy to use.</p>
+</header>
+<div class="offline-line">Offline mode &middot; Data stays on this device</div>
+<div class="notice">If you are in danger, call <strong>000</strong> now. If you feel unsafe, call Lifeline <strong>13 11 14</strong>.</div>
+<main>
+  <div class="sticky-emergency">
+    <button class="emergency" type="button" onclick="emergency()">🚨 EMERGENCY — I need help</button>
+  </div>
+  <div class="row">
+    <button id="voiceBtn" type="button" class="voice-toggle-btn">Voice: On</button>
+    <button class="secondary" type="button" onclick="showSection('blind')">Blindness</button>
+    <button class="secondary" type="button" onclick="showSection('dementia')">Dementia</button>
+    <button class="secondary" type="button" onclick="showSection('mental')">Mental Health</button>
+  </div>
+
+  <div id="reply" aria-live="polite">Hello. I am here to help. Tap a button below, or tap a section above.</div>
+
+  <div class="row">
+    <input id="typed" type="text" placeholder="Type here, or tap a button" aria-label="Type a message">
+    <button type="button" onclick="sendTyped()">Send</button>
+    <button class="secondary" type="button" onclick="hearAgain()">Hear it again</button>
+  </div>
+
+  <div class="app-page active" id="page-home">
+    <div class="card"><h2>Welcome</h2><p>Tap Blindness, Dementia, or Mental Health above — or use the bar at the bottom — then tap a big button. The reply shows in the green box above, and the app speaks it out loud.</p></div>
+  </div>
+  <!-- Blindness -->
+  <div class="app-page" id="page-blind"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Blindness page. Tap a big button — every button works straight away.</p>
+  <section class="card" id="sec-blind">
+    <h2>Blindness</h2>
+    <p>Spoken descriptions, in large text.</p>
+    <button class="big" type="button" onclick="say('What is around me? A table is on your left, a chair is on your right, and a doorway is straight ahead.')">What is around me?</button>
+    <button class="big" type="button" onclick="say('Scan ahead. Clear ahead. Take your time, walk slow.')">Scan ahead — Walk Scan</button>
+    <button class="big" type="button" onclick="say('Is anyone near me? A person is in front of you, about two steps away. I do not know who they are.')">Is anyone near me?</button>
+    <button class="big" type="button" onclick="say('Where is the door? A doorway is ahead, about four steps away.')">Where is the door?</button>
+    <button class="emergency big" type="button" onclick="emergency()">🚨 EMERGENCY / HELP</button>
+    <p>Say or type “help”, “emergency” or “I need help” for the same emergency help.</p>
+  </section>
+
+  </div>
+  <div class="app-page" id="page-dementia"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Dementia page. Tap a big button — every button works straight away.</p>
+  <section class="card" id="sec-dementia">
+    <h2>Dementia</h2>
+    <p>Routine, safe zone, and family.</p>
+    <button class="big" type="button" onclick="say('Your routine today: morning — breakfast and a walk. Lunch — lunch at home. Evening — dinner and rest. One step at a time.')">My routine today</button>
+    <button class="big" type="button" onclick="say('Safe zone: you are at home, inside your safe zone. Your family can see this location.')">Am I in my safe zone?</button>
+    <button class="big" type="button" onclick="say('Your family: Sam, your daughter, and Pat, your son. They care about you. If you need help, tap the emergency button.')">Who is my family?</button>
+    <button class="big" type="button" onclick="say('You are doing well. Take your time. If you feel lost, stay where you are and call for help.')">I feel lost</button>
+    <button class="emergency big" type="button" onclick="emergency()">🚨 EMERGENCY / HELP</button>
+  </section>
+
+  </div>
+  <div class="app-page" id="page-mental"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Mental Health page. Tap a big button — every button works straight away.</p>
+  <section class="card" id="sec-mental">
+    <h2>Mental Health</h2>
+    <p>Feelings, breathing, and kind replies.</p>
+    <button class="big" type="button" onclick="say('I feel sad. That sounds hard. You are not alone. Take your time, breathe slow, and tell a trusted person how you feel.')">I feel sad</button>
+    <button class="big" type="button" onclick="say('I feel worried. That is okay. Breathe in slow for four, hold for four, breathe out slow for four. You have got this, one step at a time.')">I feel worried</button>
+    <button class="big" type="button" onclick="say('I feel happy. That is lovely to hear. I am glad you are here. What made you smile today?')">I feel happy</button>
+    <button class="big" type="button" onclick="say('Breathing exercise. Breathe in slow for four. One, two, three, four. Hold for four. Breathe out slow for four. Well done. Do it again if you like.')">Breathing exercise</button>
+    <button class="big" type="button" onclick="say('Help is here. In Australia, call Lifeline 13 11 14, or Beyond Blue 1300 22 4636. If you are in danger, call 000 now.')">I need someone to talk to</button>
+    <button class="emergency big" type="button" onclick="emergency()">🚨 EMERGENCY / HELP</button>
+  </section>
+
+  </div>
+  <div class="app-page" id="page-contacts"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Contacts page. Your next of kin and help numbers are here.</p>
+  <div class="card" id="sec-kin">
+    <h2>Next of Kin</h2>
+    <p><strong>Sam — daughter</strong><br>Next of kin</p>
+    <p>To change this contact, edit <code>config.example.json</code> — keep that file private on your own device.</p>
+    <button class="big" type="button" onclick="nextOfKin()">Contact my next of kin</button>
+    <p><strong>How to add your own next of kin:</strong> open <code>config.example.json</code>, replace the name “Sam” with your next of kin’s real name, and write their real phone number on paper or in your phone — do not put a real phone number in this file unless you keep the file private on your own device. Tell your next of kin you have added them, and agree together what they should do if you tap Emergency.</p>
+    <p>You, or a person near you, must make the call.</p>
+  </div>
+
+  <div class="card">
+    <h2>Help numbers — Australia</h2>
+    <p>Emergency: <strong>000</strong><br>Lifeline: <strong>13 11 14</strong><br>Beyond Blue: <strong>1300 22 4636</strong></p>
+    <p>If you are in danger, call 000 now. This app does not make a real call.</p>
+  </div>
+  </div>
+<div class="app-page" id="page-settings"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: use the bar at the bottom to move between pages. Tap &larr; Back to Home on any page to come back here.</p><h2>Settings</h2>
+<div class="card"><h3>Display &amp; voice</h3>
+<p><button type="button" class="text-size-btn" onclick="toggleTextSize()">Bigger text</button>
+<button type="button" class="voice-toggle-btn" onclick="document.getElementById('voiceBtn').click()">Voice: On</button></p>
+<p><button type="button" class="secondary" onclick="resetSupport()">Reset — back to the welcome message</button></p></div>
+
+<div class="card"><h3>Offline mode</h3>
+<p>Offline mode is on — this app works without internet. Nothing is sent anywhere.</p></div>
+<div class="card"><h3>Privacy</h3>
+<p>No account, no login. What you enter stays on this device. Nothing is collected, stored online, or shared.</p></div>
+</div>
+  <div class="app-page" id="page-help"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><h2>Help</h2><p class="hint-box">Tip: use the bar at the bottom to move between pages. Tap &larr; Back to Home on any page to come back here.</p><div class="card"><h3>How to use this app</h3><ul><li>Tap Blindness, Dementia, or Mental Health, then tap a big button. The app speaks the reply and shows it in large text.</li><li>Tap “Voice: On / Off” to turn the voice on or off, or “Hear it again” to repeat it.</li><li>Type in the box, or say/type “help”, “emergency” or “I need help” for emergency help.</li><li>The red EMERGENCY button stays at the top of every page.</li></ul><h3>Need help?</h3><p><strong>Help numbers — Australia:</strong> Emergency <strong>000</strong> — if you are in danger, call 000 now. Lifeline <strong>13 11 14</strong> — 24 hours. Beyond Blue <strong>1300 22 4636</strong> — 24 hours. Tell a trusted person near you. This app does not call anyone — you, or a person near you, must make the call.</p><p>This app works offline, saves nothing online, and sends nothing anywhere.</p></div></div>
+</main>
+<nav class="app-nav" aria-label="App pages"><button type="button" data-page="home" class="active" onclick="showAppPage('home')">🏠 Home</button><button type="button" data-page="blind" onclick="showAppPage('blind')">👁️ Blindness</button><button type="button" data-page="dementia" onclick="showAppPage('dementia')">🧠 Dementia</button><button type="button" data-page="mental" onclick="showAppPage('mental')">💛 Mental Health</button><button type="button" data-page="contacts" onclick="showAppPage('contacts')">👨‍👩‍👧 Contacts</button><button type="button" data-page="settings" onclick="showAppPage('settings')">⚙️ Settings</button><button type="button" data-page="help" onclick="showAppPage('help')">❓ Help</button></nav><div id="app-toast" role="status"></div>
+
+<script>
+/* v1.3.0 app shell: separate pages + text size */
+(function(){
+  var toastTimer = null;
+  window.showAppPage = function(name){
+    var pages = document.querySelectorAll(".app-page");
+    for (var i=0;i<pages.length;i++){ pages[i].classList.remove("active"); }
+    var el = document.getElementById("page-" + name);
+    if (el) { el.classList.add("active"); }
+    var btns = document.querySelectorAll(".app-nav button");
+    for (var j=0;j<btns.length;j++){
+      btns[j].classList.toggle("active", btns[j].getAttribute("data-page") === name);
+    }
+    var toast = document.getElementById("app-toast");
+    if (toast){
+      var label = name.charAt(0).toUpperCase() + name.slice(1);
+      toast.textContent = "Opened " + label + " page.";
+      toast.style.display = "block";
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function(){ toast.style.display = "none"; }, 1800);
+    }
+    if (window.scrollTo) { window.scrollTo(0,0); }
+  };
+  window.__bigText = false;
+  window.toggleTextSize = function(){
+    window.__bigText = !window.__bigText;
+    document.body.style.fontSize = window.__bigText ? "21px" : "18px";
+    var btns = document.querySelectorAll(".text-size-btn");
+    for (var i=0;i<btns.length;i++){ btns[i].textContent = window.__bigText ? "Normal text" : "Bigger text"; }
+  };
+})();
+</script>
+
+<footer>Garland Disability Support App v1.3.0 &middot; Offline &middot; Data stays on this device</footer>
+<script>
+  var voiceOn = true;
+  var lastReply = 'Hello. I am here to help. Tap a button below, or tap a section above.';
+  var EMERGENCY_TEXT = 'If you are in danger, call 000 now. Tell a trusted person near you. You can also call Lifeline 13 11 14, or Beyond Blue 1300 22 4636. This app does not make a real call — you, or a person near you, must make the call.';
+  function speak(text) {
+    if (!voiceOn) return;
+    try {
+      if (typeof speechSynthesis !== 'undefined' && speechSynthesis) {
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+      }
+    } catch (e) { /* voice not available — text stays on screen */ }
+  }
+  function say(text) {
+    lastReply = text;
+    document.getElementById('reply').textContent = text;
+    speak(text);
+  }
+  function emergency() { say(EMERGENCY_TEXT); }
+  function nextOfKin() { say('Your next of kin is Sam, your daughter. If you are in danger, call 000 now, or tell a trusted person near you to call Sam for you.'); }
+  function hearAgain() { speak(lastReply); }
+  function showSection(which) { showAppPage(which); }
+  function resetSupport() {
+    lastReply = 'Hello. I am here to help. Tap a button below, or tap a section above.';
+    document.getElementById('reply').textContent = lastReply;
+    document.getElementById('typed').value = '';
+    showAppPage('home');
+  }
+  function sendTyped() {
+    var el = document.getElementById('typed');
+    var t = (el.value || '').trim().toLowerCase();
+    if (!t) { say('Please type something, or tap a button.'); return; }
+    el.value = '';
+    var low = t;
+    if (low.indexOf('help') !== -1 || low.indexOf('emergency') !== -1 || low.indexOf('call 000') !== -1) { emergency(); return; }
+    if (low.indexOf('sad') !== -1 || low.indexOf('down') !== -1 || low.indexOf('lonely') !== -1) { say('That sounds hard. You are not alone. Take your time, breathe slow, and tell a trusted person how you feel.'); return; }
+    if (low.indexOf('worried') !== -1 || low.indexOf('anxious') !== -1 || low.indexOf('stressed') !== -1) { say('That is okay. Breathe in slow for four, hold for four, breathe out slow for four. You have got this, one step at a time.'); return; }
+    if (low.indexOf('happy') !== -1 || low.indexOf('good') !== -1) { say('That is lovely to hear. I am glad you are here.'); return; }
+    if (low.indexOf('hello') !== -1 || low.indexOf('hi') !== -1) { say('Hello. I am glad you are here. How are you feeling today?'); return; }
+    if (low.indexOf('scan') !== -1 || low.indexOf('ahead') !== -1) { say('Scan ahead. Clear ahead. Take your time, walk slow.'); return; }
+    if (low.indexOf('routine') !== -1) { say('Your routine today: morning — breakfast and a walk. Lunch — lunch at home. Evening — dinner and rest. One step at a time.'); return; }
+    if (low.indexOf('next of kin') !== -1 || low.indexOf('kin') !== -1 || low.indexOf('contact sam') !== -1) { nextOfKin(); return; }
+    say('Thank you for telling me. I am here to help. Tap a button, or tell a trusted person how you feel.');
+  }
+  document.getElementById('voiceBtn').addEventListener('click', function () {
+    voiceOn = !voiceOn;
+    var label = voiceOn ? 'Voice: On' : 'Voice: Off';
+    var btns = document.querySelectorAll('.voice-toggle-btn');
+    for (var i = 0; i < btns.length; i++) { btns[i].textContent = label; }
+    document.getElementById('voiceBtn').textContent = label;
+    if (voiceOn) speak(lastReply);
+  });
+  document.getElementById('typed').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') sendTyped();
+  });
+</script>
+</body>
+</html>

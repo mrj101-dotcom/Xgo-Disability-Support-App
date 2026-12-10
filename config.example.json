@@ -1,0 +1,29 @@
+{
+  "emergency_numbers_au": {
+    "beyond_blue": "1300 22 4636",
+    "emergency": "000",
+    "lifeline": "13 11 14"
+  },
+  "family": [
+    "Sam",
+    "Pat"
+  ],
+  "next_of_kin": {
+    "name": "Sam",
+    "note": "Demo contact only. No real phone number in this file. Add your own next of kin's real name and number privately, and tell them you have added them.",
+    "phone": "not shown \u2014 demo only",
+    "relationship": "daughter"
+  },
+  "note": "Example settings only. No real personal data, no real address, no real phone numbers, no medical details. Demo only.",
+  "price_usd": 49,
+  "product": "Garland Disability Support App",
+  "routine": {
+    "evening": "dinner and rest",
+    "lunch": "lunch at home",
+    "morning": "breakfast and a walk"
+  },
+  "user_name": "Alex",
+  "version": "1.3.0",
+  "voice_on": true,
+  "voice_rate": 0.85
+}
