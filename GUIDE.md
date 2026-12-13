@@ -1,4 +1,4 @@
-# Guide — Garland Disability Support App
+# Guide — Xgo Disability Support App
 
 For users, carers, support workers, and teachers. Simple, warm, and respectful.
 

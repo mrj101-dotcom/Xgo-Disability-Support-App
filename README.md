@@ -1,6 +1,6 @@
-# Garland Disability Support App — Help for Blindness, Dementia and Mental Health
+# Xgo Disability Support App — Help for Blindness, Dementia and Mental Health
 
-**Price: US$49 — one-off. Version 1.3.0.**
+**Price: US$49 — one-off. Version 1.3.2.**
 
 A kind, simple support app in one file. Large text, high contrast, simple words, big buttons, and voice read-aloud. Three sections in one place:
 
@@ -76,6 +76,26 @@ A **Next of Kin** card is always on the main screen, below the three sections:
 - **No guarantee.** Demo / educational only. Use it together with a trusted person first, and follow real professional advice.
 
 If someone feels sick, scared, or unsafe, tell a real trusted person or call for help straight away.
+
+## What's new in v1.3.2 (Dec 2026)
+
+- Gemini upgraded to Gemini 3: default model `gemini-3.8-flash` (1,048,576 token context, 64,000 token output, multimodal text/image/audio/video), pro option `gemini-3-pro`. No Gemini 5 exists as of Dec 2026. Prices and honest limits unchanged.
+
+## What's new in v1.3.1 (Dec 2026)
+
+- **Gemini-ready:** optional Google Gemini support (see below). The app still works fully offline as a demo with no key.
+
+## Gemini (optional — buyer's own key)
+
+With a key, Gemini can explain things in simple plain language, rephrase a message calmly, and help draft a short note to a support person or family member.
+
+Gemini is Google's multimodal AI — Gemini 3.8 Flash by default (text/image/audio/video in, 1,048,576 token context, 64,000 token output), with Gemini 3 Pro as the pro option. To use it, the buyer gets their own free key from Google AI Studio (https://aistudio.google.com) and puts it in `GEMINI_API_KEY` or the `gemini` block in `config.example.json` — no key is included, and the placeholder is empty on purpose. Full details: GEMINI.md.
+
+No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro. Updated Dec 2026.
+
+**Honest limits:** Xgo does not beat Gemini on raw capability, model size, or scale. What this product offers instead: a simple offline demo, a one-off price with no subscription, and an app made to help people. Gemini is a separate Google service with its own terms, pricing and limits.
+
+Gemini is optional and the app works offline as a demo without it. No medical advice is given, and no personal data is sent to any API by default.
 
 ## Checks run (v1.3.0)
 
